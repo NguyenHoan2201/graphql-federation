@@ -1,0 +1,23 @@
+type Order {
+  id: ID!
+  user: User!
+  items: [OrderItem!]!
+}
+
+type OrderItem {
+  product: Product!
+  quantity: Int!
+}
+
+type User @key(fields: "id") @extends {
+  id: ID! @external
+}
+
+type Product @key(fields: "id") @extends {
+  id: ID! @external
+}
+
+
+type Query {
+  orders: [Order!]!
+}

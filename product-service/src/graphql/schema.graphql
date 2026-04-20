@@ -1,0 +1,10 @@
+# product.graphql
+type Product @key(fields: "id") {
+  id: ID!
+  name: String!
+  price: Float!
+}
+
+type Query {
+  products: [Product!]!
+}
